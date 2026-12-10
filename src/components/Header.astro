@@ -1,0 +1,41 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+  { href: '/blog', label: '~/blog' },
+  { href: '/projects', label: '~/projects' },
+  { href: '/speaking', label: '~/speaking' },
+  { href: '/about', label: '~/about' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <a href="/" class="logo mono">ik<span>builds</span>.dev</a>
+  <nav aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={l.href} class:list={['mono', { active: path.startsWith(l.href) }]}>
+            {l.label}
+          </a>
+        ))
+      }
+  </nav>
+  <ThemeToggle />
+</header>
+
+<style>
+  .site-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line);
+  }
+  .logo { font-weight: 700; font-size: 20px; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .logo:hover { color: var(--text); }
+  nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; margin-left: auto; }
+  @media (max-width: 640px) {
+    nav { order: 3; width: 100%; margin-left: 0; gap: 18px; }
+  }
+  nav a { color: var(--muted); }
+  nav a:hover, nav a.active { color: var(--accent); }
+</style>

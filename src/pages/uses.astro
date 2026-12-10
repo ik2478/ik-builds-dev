@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+
+// TODO: replace with your real setup.
+const groups = [
+  { title: 'Editor & terminal', items: ['[Your IDE, e.g. IntelliJ IDEA]', '[Your terminal]', '[Your shell]'] },
+  { title: 'Languages & frameworks', items: ['Java', 'Spring Boot'] },
+  { title: 'Cloud & infrastructure', items: ['AWS', 'Kubernetes', '[Tools you use: kubectl, Helm, Terraform…]'] },
+  { title: 'Hardware', items: ['[Your laptop]', '[Monitor, keyboard…]'] },
+];
+---
+
+<Base title="Uses" description="The tools, software and hardware Ik Egharevba uses.">
+  <section class="section first">
+    <h1 class="section-title"><span class="prompt">$</span> cat ~/uses</h1>
+    <p class="muted intro">The tools and setup I use day to day.</p>
+    <div class="grid">
+      {
+        groups.map((g) => (
+          <div class="card">
+            <h2>{g.title}</h2>
+            <ul>
+              {g.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .first { border-top: 0; padding-top: 64px; }
+  h1.section-title { font-size: 28px; }
+  .intro { margin: -12px 0 0; font-size: 17px; }
+  h2 { margin: 0; font-size: 18px; }
+  ul { margin: 0; padding-left: 18px; color: var(--text2); line-height: 1.8; }
+</style>

@@ -1,0 +1,121 @@
+/* Theme tokens — dark is the default, light kicks in via [data-theme="light"] */
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #11161d;
+  --line: #21262d;
+  --border: #30363d;
+  --dot: #3d444d;
+  --text: #e6edf3;
+  --text2: #c9d1d9;
+  --muted: #9da7b3;
+  --accent: #7ee2a8;
+  --accent-hover: #b4f5cf;
+  --on-accent: #0d1117;
+  --chip: #1f2a24;
+  --orange: #ff9f7a;
+  --blue: #9cc8ff;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface2: #eef1f4;
+  --line: #e4e7eb;
+  --border: #d0d7de;
+  --dot: #c4cbd3;
+  --text: #1f2328;
+  --text2: #3a424b;
+  --muted: #57606a;
+  --accent: #1a7f4b;
+  --accent-hover: #116336;
+  --on-accent: #ffffff;
+  --chip: #e3f4ea;
+  --orange: #b4441c;
+  --blue: #0b5cc0;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  transition: background 0.2s, color 0.2s;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--font-mono); }
+.muted { color: var(--muted); }
+.prompt { color: var(--accent); }
+
+.section { padding: 56px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 28px; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+.section-title { margin: 0; font-family: var(--font-mono); font-size: 22px; font-weight: 500; }
+
+.card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+}
+a.card { transition: border-color 0.15s, transform 0.15s; }
+a.card:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+.btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border-radius: 8px; font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  border: 1px solid transparent; cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); }
+.btn-ghost { border-color: var(--border); color: var(--text); font-weight: 400; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+.chip {
+  display: inline-block; padding: 4px 10px; border-radius: 999px;
+  background: var(--chip); color: var(--accent);
+  font-family: var(--font-mono); font-size: 12px;
+}
+
+/* Blog post body */
+.prose { font-size: 17px; line-height: 1.75; color: var(--text2); }
+.prose h2, .prose h3 { color: var(--text); line-height: 1.3; margin-top: 2em; }
+.prose code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface); border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; }
+.prose pre { padding: 18px 20px; border-radius: 12px; border: 1px solid var(--border); overflow-x: auto; font-size: 14px; line-height: 1.6; }
+.prose pre code { background: none; border: 0; padding: 0; }
+.prose img, .prose video { max-width: 100%; border-radius: 12px; }
+.prose blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent); color: var(--muted); }
+
+/* Shiki dual theme: switch code colours with the site theme */
+:root[data-theme='light'] .astro-code,
+:root[data-theme='light'] .astro-code span {
+  color: var(--shiki-light) !important;
+  background-color: var(--shiki-light-bg) !important;
+}
+:root:not([data-theme='light']) .astro-code,
+:root:not([data-theme='light']) .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* YouTube embeds */
+lite-youtube { border-radius: 12px; overflow: hidden; margin: 24px 0; }

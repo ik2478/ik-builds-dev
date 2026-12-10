@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { socials } from '../data/site';
+---
+
+<Base title="About" description="About Ik Egharevba — Java developer working with AWS and Kubernetes.">
+  <section class="section first">
+    <h1 class="section-title"><span class="prompt">$</span> cat ~/about.md</h1>
+    <div class="cols">
+      <div class="text">
+        <p>
+          Hi, I'm Ik Egharevba — a software developer with Java at the core of my work. Over the past year I've
+          gone deep on cloud computing with AWS and container orchestration with Kubernetes.
+        </p>
+        <p>
+          I've spoken at AWS Community Day and attended KubeCon, and I enjoy sharing what I learn with the
+          community.
+        </p>
+        <p>
+          ikbuilds.dev is where I share what I build and learn along the way — tutorials, experiments and honest
+          notes from the trenches.
+        </p>
+
+        <h2 id="contact">Contact</h2>
+        <p>The best way to reach me:</p>
+        <ul class="mono">
+          {
+            socials
+              .filter((s) => s.label !== 'RSS')
+              .map((s) => (
+                <li>
+                  <a href={s.href}>{s.label} →</a>
+                </li>
+              ))
+          }
+        </ul>
+      </div>
+      <Newsletter />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .first { border-top: 0; padding-top: 64px; }
+  h1.section-title { font-size: 28px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  .text { flex: 1 1 420px; min-width: 0; }
+  .text p { font-size: 17px; line-height: 1.7; color: var(--text2); margin: 0 0 16px; }
+  h2 { font-size: 20px; margin: 32px 0 12px; }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+</style>

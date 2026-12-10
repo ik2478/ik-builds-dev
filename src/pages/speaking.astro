@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import TalkList from '../components/TalkList.astro';
+import { talks } from '../data/site';
+---
+
+<Base title="Speaking" description="Talks, conferences and videos by Ik Egharevba.">
+  <section class="section first">
+    <h1 class="section-title"><span class="prompt">$</span> cat ~/speaking</h1>
+    <p class="muted intro">
+      Talks I've given and events I've been part of. Want me to speak at your meetup or conference? <a
+        href="/about#contact">Get in touch</a>.
+    </p>
+    <!-- Add a youtubeId to a talk in src/data/site.ts and its recording appears here -->
+    <TalkList talks={talks} showVideos />
+  </section>
+</Base>
+
+<style>
+  .first { border-top: 0; padding-top: 64px; }
+  h1.section-title { font-size: 28px; }
+  .intro { margin: -12px 0 0; font-size: 17px; }
+</style>

@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+---
+
+<div id="newsletter" class="card box">
+  <h2>Get new posts by email</h2>
+  {
+    site.newsletterAction ? (
+      <>
+        <p class="muted">Java, AWS and Kubernetes — only when I publish something new. Unsubscribe anytime.</p>
+        <form action={site.newsletterAction} method="post" target="_blank">
+          <label for="email" class="mono muted">email</label>
+          <div class="row">
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+            <button type="submit" class="btn btn-primary">./subscribe</button>
+          </div>
+        </form>
+      </>
+    ) : (
+      <>
+        <p class="muted">An email newsletter is coming soon. Until then, follow along with the RSS feed.</p>
+        <div>
+          <a href="/rss.xml" class="btn btn-ghost">./rss</a>
+        </div>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .box { align-self: flex-start; flex: 1 1 340px; min-width: 0; padding: 28px; gap: 14px; }
+  h2 { margin: 0; font-size: 20px; font-weight: 600; }
+  p { margin: 0; font-size: 15px; line-height: 1.55; }
+  form { display: flex; flex-direction: column; gap: 8px; }
+  label { font-size: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  input {
+    flex: 1 1 180px; min-width: 0; min-height: 44px; padding: 0 14px;
+    border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 15px;
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="mono">
+  <span>© {year} {site.name} · {site.domain}</span>
+  <div class="links">
+    <a href="/blog">blog</a>
+    <a href="/projects">projects</a>
+    <a href="/uses">uses</a>
+    <a href="/rss.xml">rss</a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+    padding: 32px 0 48px; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--muted);
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 20px; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--accent); }
+</style>

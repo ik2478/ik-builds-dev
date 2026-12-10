@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found">
+  <section class="nf">
+    <p class="mono prompt">$ cd {Astro.url.pathname}</p>
+    <h1 class="mono">404: no such file or directory</h1>
+    <a href="/" class="btn btn-primary">cd ~</a>
+  </section>
+</Base>
+
+<style>
+  .nf { padding: 120px 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+  .nf .prompt { margin: 0; }
+  h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); }
+</style>

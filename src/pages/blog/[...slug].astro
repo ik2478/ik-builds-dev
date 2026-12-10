@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate, readingTime, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.description}>
+  <article>
+    <a href="/blog" class="mono back">← ~/blog</a>
+    <header>
+      <p class="mono meta">
+        {formatDate(post.data.pubDate)} · {readingTime(post.body)} min read
+        {post.data.updatedDate && ` · updated ${formatDate(post.data.updatedDate)}`}
+        {post.data.draft && ' · DRAFT'}
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+      {
+        post.data.tags.length > 0 && (
+          <div class="tags">
+            {post.data.tags.map((t) => (
+              <span class="chip">{t}</span>
+            ))}
+          </div>
+        )
+      }
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  article { max-width: 720px; margin: 0 auto; padding: 56px 0 72px; }
+  .back { font-size: 14px; color: var(--muted); }
+  .back:hover { color: var(--accent); }
+  header { display: flex; flex-direction: column; gap: 14px; margin: 28px 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  .meta { margin: 0; font-size: 13px; color: var(--muted); }
+  h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.01em; }
+  .lede { margin: 0; font-size: 19px; color: var(--text2); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>

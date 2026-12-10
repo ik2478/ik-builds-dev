@@ -1,0 +1,56 @@
+---
+import { YouTube } from '@astro-community/astro-embed-youtube';
+import type { Talk } from '../data/site';
+
+interface Props {
+  talks: Talk[];
+  showVideos?: boolean;
+}
+const { talks, showVideos = false } = Astro.props;
+---
+
+<div class="list">
+  {
+    talks.map((t) => (
+      <div class="row">
+        <div class="info">
+          <span class:list={['mono', 'kind', t.kind === 'Speaker' ? 'speaker' : 'attended']}>
+            {t.kind.toUpperCase()}
+          </span>
+          <span class="event">
+            {t.event}
+            {t.title && ` — ${t.title}`}
+          </span>
+        </div>
+        <div class="mono side">
+          <span class="muted">
+            {t.location} · {t.year}
+          </span>
+          {t.link && <a href={t.link}>{t.linkLabel ?? 'link'} →</a>}
+        </div>
+        {showVideos && t.youtubeId && (
+          <div class="video">
+            <YouTube id={t.youtubeId} title={t.title ?? t.event} />
+          </div>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .list { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .row {
+    display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
+    padding: 22px 24px; background: var(--surface);
+  }
+  .row:nth-child(even) { background: var(--surface2); }
+  .row + .row { border-top: 1px solid var(--border); }
+  .info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .kind { font-size: 12px; }
+  .speaker { color: var(--orange); }
+  .attended { color: var(--blue); }
+  .event { font-size: 18px; font-weight: 600; }
+  .side { display: flex; gap: 20px; font-size: 13px; }
+  .video { flex-basis: 100%; }
+</style>
