@@ -16,7 +16,7 @@ export const site = {
 
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/ik2478' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ikbuilds' }, // TODO: check your LinkedIn URL
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ik-egh1' }, // TODO: check your LinkedIn URL
   { label: 'X', href: 'https://x.com/ikbuilds' }, // TODO: check your X handle
   { label: 'RSS', href: '/rss.xml' },
 ];
@@ -64,16 +64,25 @@ export type Talk = {
 export const talks: Talk[] = [
   {
     kind: 'Speaker',
-    event: 'AWS Community Day',
-    title: '[Talk title]',
-    location: '[City]',
-    year: '[Year]',
+    event: 'Midwest AWS Community Day',
+    title: 'From On-prem to cloud:Practical lessons learnt After Migration',
+    location: 'Indianapolis, IN',
+    year: '2026',
+    linkLabel: 'slides',
+    youtubeId: 'fed6zlrWL6A',
+  },
+  {
+    kind: 'Speaker',
+    event: 'DMV AWS Community Day',
+    title: 'From On-prem to cloud:Practical lessons learnt After Migration',
+    location: 'Arlington, VA',
+    year: '2026',
     linkLabel: 'slides',
   },
   {
     kind: 'Attended',
     event: 'KubeCon + CloudNativeCon',
-    location: '[City]',
-    year: '[Year]',
+    location: 'Salt Lake City, UT',
+    year: '2026',
   },
 ];
