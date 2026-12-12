@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import headshot from '../assets/headshot.jpg';
 import Newsletter from '../components/Newsletter.astro';
 import { socials } from '../data/site';
 ---
@@ -9,6 +11,7 @@ import { socials } from '../data/site';
     <h1 class="section-title"><span class="prompt">$</span> cat ~/about.md</h1>
     <div class="cols">
       <div class="text">
+        <Image src={headshot} alt="Portrait of Ik Egharevba" width={480} class="portrait" />
         <p>
           Hi, I'm Ik Egharevba — a software developer with Java at the core of my work. Over the past year I've
           gone deep on cloud computing with AWS and container orchestration with Kubernetes.
@@ -47,6 +50,7 @@ import { socials } from '../data/site';
   .cols { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
   .text { flex: 1 1 420px; min-width: 0; }
   .text p { font-size: 17px; line-height: 1.7; color: var(--text2); margin: 0 0 16px; }
+  .portrait { display: block; width: 240px; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin: 0 0 24px; }
   h2 { font-size: 20px; margin: 32px 0 12px; }
   ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
 </style>

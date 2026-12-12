@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import headshot from '../assets/headshot.jpg';
 import PostCard from '../components/PostCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TalkList from '../components/TalkList.astro';
@@ -14,6 +16,7 @@ const featured = projects.filter((p) => p.featured).slice(0, 4);
 <Base>
   <section class="hero">
     <div class="intro">
+      <Image src={headshot} alt={`Portrait of ${site.name}`} width={224} class="avatar" loading="eager" />
       <p class="mono prompt">$ whoami</p>
       <h1>{site.name}</h1>
       <p class="tagline">{site.tagline}</p>
@@ -103,6 +106,7 @@ System.out.println(<span class="s">"Always building."</span>);</pre>
 <style>
   .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 88px 0 72px; }
   .intro { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--border); }
   .intro .prompt { margin: 0; font-size: 15px; }
   h1 { margin: 0; font-size: clamp(40px, 7vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
   .tagline { margin: 0; font-size: 20px; line-height: 1.5; color: var(--text2); }
