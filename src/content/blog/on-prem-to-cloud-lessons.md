@@ -3,7 +3,7 @@ title: 'From On-Prem to Cloud: 5 Practical Lessons Learnt After Migration'
 description: 'Five practices to put in place on day one of an AWS migration: least privilege, CloudFormation, CloudWatch, tested backups and cost governance.'
 pubDate: 2026-12-15
 tags: ['aws', 'cloud-migration', 'security', 'finops', 'talks']
-draft: true
+draft: false
 ---
 
 This year I gave a talk called **"From On-Prem to Cloud: Practical Lessons Learnt After Migration"** at two AWS Community Days, one in Indianapolis and one in the DMV (Arlington, VA). I enjoyed the hallway conversations afterwards more than the talk itself. Person after person told me about a migration that went live without trouble, followed by months of problems nobody had planned for.
