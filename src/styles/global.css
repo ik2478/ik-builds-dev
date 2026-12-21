@@ -104,6 +104,10 @@ a.card:hover { border-color: var(--accent); color: var(--text); transform: trans
 .prose pre code { background: none; border: 0; padding: 0; }
 .prose img, .prose video { max-width: 100%; border-radius: 12px; }
 .prose blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--accent); color: var(--muted); }
+.prose table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1.5em 0; font-size: 15px; line-height: 1.55; }
+.prose th, .prose td { padding: 10px 14px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.prose thead th { background: var(--surface); color: var(--text); font-weight: 600; }
+.prose tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface) 50%, transparent); }
 
 /* Shiki dual theme: switch code colours with the site theme */
 :root[data-theme='light'] .astro-code,
