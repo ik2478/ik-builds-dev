@@ -3,7 +3,7 @@ title: 'Cloud Checkup, part 1: Turning my AWS migration lessons into an AI agent
 description: 'Why I built a Java AI agent that audits an AWS account against five post-migration practices, how it fits together, and what it costs to run.'
 pubDate: 2026-12-19
 tags: ['java', 'spring-ai', 'aws', 'kubernetes', 'ai-agents', 'cloud-checkup']
-draft: true
+draft: false
 ---
 
 At two AWS Community Days this year I gave a talk on five practices to put in place after you migrate to AWS. I wrote them up in [From On-Prem to Cloud: 5 Practical Lessons Learnt After Migration](/blog/on-prem-to-cloud-lessons/):
