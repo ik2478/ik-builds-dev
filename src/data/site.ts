@@ -6,9 +6,9 @@ export const site = {
   url: 'https://ikbuilds.dev',
   title: 'ikbuilds.dev — Ik Egharevba',
   description:
-    'Java developer building in the cloud. Notes, tutorials and projects on Java, AWS and Kubernetes.',
+    'Ik Egharevba is a software engineer writing about AWS, Kubernetes and AI agents, with working code.',
   tagline:
-    "Java developer building in the cloud. I write about Java, AWS and Kubernetes — what I'm learning, what breaks, and how I fix it.",
+    "Software engineer building in the cloud. I write about AWS and Kubernetes — what I'm learning, what breaks, and how I fix it",
   // Paste your newsletter provider's form URL (Buttondown, ConvertKit, Beehiiv…).
   // Leave empty to hide the email form and show RSS instead.
   newsletterAction: '',

@@ -34,21 +34,16 @@ const featured = projects.filter((p) => p.featured).slice(0, 4);
         <span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span
           class="dot"
           aria-hidden="true"></span>
-        <span class="file">Ik.java</span>
+        <span class="file">ik.yaml</span>
       </div>
-      <pre class="mono"><span class="k">public record</span> <span class="t">Ik</span>(
-    String role,
-    List&lt;String&gt; stack,
-    List&lt;String&gt; learning
-) {'{}'}
-
-<span class="k">var</span> me = <span class="k">new</span> <span class="t">Ik</span>(
-    <span class="s">"Java Developer"</span>,
-    List.of(<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>),
-    List.of(<span class="s">"AWS"</span>, <span class="s">"Kubernetes"</span>)
-);
-
-System.out.println(<span class="s">"Always building."</span>);</pre>
+      <pre class="mono"><span class="t">apiVersion</span>: <span class="s">ikbuilds.dev/v1</span>
+<span class="t">kind</span>: <span class="k">SoftwareEngineer</span>
+<span class="t">metadata</span>:
+  <span class="t">name</span>: <span class="s">ik</span>
+<span class="t">spec</span>:
+  <span class="t">builds</span>: [<span class="s">backends</span>, <span class="s">cloud tools</span>, <span class="s">AI agents</span>]
+  <span class="t">runsOn</span>: [<span class="s">AWS</span>, <span class="s">Kubernetes</span>]
+  <span class="t">restartPolicy</span>: <span class="s">Always</span></pre>
     </div>
   </section>
 
@@ -92,8 +87,8 @@ System.out.println(<span class="s">"Always building."</span>);</pre>
     <div class="about">
       <h2 class="section-title"><span class="prompt">$</span> cat ~/about.md</h2>
       <p>
-        I'm a software developer with Java at the core of my work. Over the past year I've gone deep on cloud
-        computing with AWS and container orchestration with Kubernetes. I've spoken at AWS Community Day and
+        I'm a software engineer. I build backend systems and the cloud infrastructure they run on. Over the past
+        year I've gone deep on cloud computing with AWS and container orchestration with Kubernetes. I've spoken at AWS Community Day and
         attended KubeCon.
       </p>
       <p>This site is where I share what I build and learn along the way — tutorials, experiments and honest notes from the trenches.</p>
