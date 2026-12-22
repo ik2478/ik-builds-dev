@@ -6,9 +6,9 @@ export const site = {
   url: 'https://ikbuilds.dev',
   title: 'ikbuilds.dev — Ik Egharevba',
   description:
-    'Java developer building in the cloud. Notes, tutorials and projects on Java, AWS and Kubernetes.',
+    'Ik Egharevba is a software engineer writing about AWS, Kubernetes and AI agents, with working code.',
   tagline:
-    "Java developer building in the cloud. I write about Java, AWS and Kubernetes — what I'm learning, what breaks, and how I fix it.",
+    "Software engineer building in the cloud. I write about AWS and Kubernetes — what I'm learning, what breaks, and how I fix it",
   // Paste your newsletter provider's form URL (Buttondown, ConvertKit, Beehiiv…).
   // Leave empty to hide the email form and show RSS instead.
   newsletterAction: '',
@@ -25,25 +25,33 @@ export type Project = {
   name: string;
   description: string;
   tags: string[];
+  // Short label next to the name, e.g. 'in progress'
+  status?: string;
   code?: string;
+  // Blog post about the project
+  post?: string;
   live?: string;
   featured?: boolean;
 };
 
-// TODO: replace these placeholders with your real projects.
 export const projects: Project[] = [
   {
-    name: '[Project name]',
-    description: '[What it does, and the problem it solves, in a sentence or two.]',
-    tags: ['Java', 'Spring Boot', 'AWS'],
-    code: 'https://github.com/ik2478',
+    name: 'Cloud Checkup',
+    status: 'in progress',
+    description:
+      'Ask a question about your AWS account in plain English. An agent runs read-only checks and lists the resources at risk, with a fix for each. One check works today: wildcard IAM policies.',
+    tags: ['Java', 'Spring AI', 'MCP', 'Bedrock', 'Kubernetes', 'Helm'],
+    code: 'https://github.com/ik2478/cloud-checkup',
+    post: '/blog/cloud-checkup-part-1/',
     featured: true,
   },
   {
-    name: '[Project name]',
-    description: '[What it does, and the problem it solves, in a sentence or two.]',
-    tags: ['Kubernetes', 'Helm', 'EKS'],
-    code: 'https://github.com/ik2478',
+    name: 'CloudCart',
+    description:
+      'A small online store on DynamoDB and S3 that you can run and test without an AWS account. It uses AWS Emulator locally and refuses to start if it might reach real AWS by accident.',
+    tags: ['Java', 'Spring Boot', 'React', 'DynamoDB', 'S3', 'Docker'],
+    code: 'https://github.com/ik2478/cloudcart',
+    post: '/blog/cloudcart-on-aws-emulator/',
     featured: true,
   },
 ];
