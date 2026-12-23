@@ -86,6 +86,7 @@ export const talks: Talk[] = [
     location: 'Arlington, VA',
     year: '2026',
     linkLabel: 'slides',
+    youtubeId: 'Xcbi5VADpO8',
   },
   {
     kind: 'Attended',
